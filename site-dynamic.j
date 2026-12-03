@@ -9,6 +9,16 @@
     priceRange: "120000-200000"
   };
 
+  // 안내 업체 목록 (6곳)
+  const PARTNERS = [
+    { name: "퀸즈홈테라피", tel: "0507-1280-3296", focus: "서울·경기·인천 아로마 테라피 및 방문 연결" },
+    { name: "한국미인테라피", tel: "0507-1280-3140", focus: "주변부터 부드럽게 푸는 관리 안내" },
+    { name: "오늘밤테라피", tel: "0507-1280-3199", focus: "야간도 동일금액 출장 마사지·홈타이 연결" },
+    { name: "주주테라피", tel: "0507-1280-3197", focus: "느린 자리 중심 전신·하체 케어 안내" },
+    { name: "기쁨테라피", tel: "0507-1280-3183", focus: "남녀 누구나 이용 가능한 코스 안내" },
+    { name: "미인클럽테라피", tel: "0507-1280-3180", focus: "통증 없이 주변부터 문지르는 관리 연결" }
+  ];
+
   const REGIONS = {
     "서울": ["강남구", "서초구", "송파구", "강동구", "영등포구", "마포구", "용산구", "종로구", "중구", "광진구", "성동구", "동작구", "관악구", "강서구", "양천구", "구로구", "금천구", "은평구", "서대문구", "노원구", "도봉구", "강북구", "성북구", "동대문구", "중랑구"],
     "경기": ["수원시", "성남시", "고양시", "용인시", "부천시", "안산시", "안양시", "남양주시", "화성시", "평택시", "의정부시", "시흥시", "파주시", "김포시", "광명시", "하남시", "군포시", "오산시", "이천시", "안성시", "의왕시", "양평군", "과천시"],
@@ -66,7 +76,6 @@
       : `${window.location.pathname}/`;
     const url = rawPath === "//" ? `${SITE.origin}/` : `${SITE.origin}${rawPath}`;
 
-    // /서울/강남구/ 또는 /경기/성남시/ 또는 /인천/연수구/ 또는 /서울/
     if (REGIONS[segs[0]]) {
       const sido = segs[0];
       const sigungu = segs[1] || "";
@@ -88,7 +97,6 @@
       };
     }
 
-    // /지하철/2호선/ 등
     if (segs[0] === "지하철" && segs[1]) {
       const label = segs[2] ? `${segs[1]} ${segs[2]}` : segs[1];
       const info = getLocalInfo("서울", label);
@@ -106,7 +114,6 @@
       };
     }
 
-    // /메뉴/아로마/ 등
     if (segs[0] === "메뉴" && segs[1]) {
       const course = segs[1];
       const info = getLocalInfo("서울·경기·인천", course);
@@ -153,6 +160,8 @@
     setAttr('meta[name="twitter:title"]', "content", ctx.title);
     setAttr('meta[name="twitter:description"]', "content", ctx.desc);
 
+    const primaryTel = PARTNERS[0].tel;
+
     const webpageLd = {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -191,9 +200,11 @@
           "name": SITE.brand,
           "url": SITE.origin,
           "logo": SITE.ogImage,
+          "telephone": primaryTel,
           "areaServed": ["서울", "경기", "인천"],
           "contactPoint": {
             "@type": "ContactPoint",
+            "telephone": primaryTel,
             "contactType": "customer service",
             "areaServed": "KR",
             "availableLanguage": "Korean"
@@ -207,6 +218,7 @@
       "@type": "HealthAndBeautyBusiness",
       "name": `${SITE.brand} (${ctx.areaLabel})`,
       "url": ctx.url,
+      "telephone": primaryTel,
       "priceRange": SITE.priceRange,
       "image": SITE.ogImage,
       "address": {
@@ -216,7 +228,13 @@
         "addressLocality": ctx.sigungu || ctx.areaLabel
       },
       "areaServed": ctx.areaLabel,
-      "openingHours": "Mo-Su 00:00-24:00"
+      "openingHours": "Mo-Su 00:00-24:00",
+      "department": PARTNERS.map((p) => ({
+        "@type": "HealthAndBeautyBusiness",
+        "name": p.name,
+        "telephone": p.tel,
+        "areaServed": ctx.areaLabel
+      }))
     };
 
     const serviceLd = {
@@ -226,7 +244,8 @@
       "provider": {
         "@type": "HealthAndBeautyBusiness",
         "name": SITE.brand,
-        "url": SITE.origin
+        "url": SITE.origin,
+        "telephone": primaryTel
       },
       "areaServed": {
         "@type": "Place",
@@ -329,15 +348,28 @@
         .map((s) => `<a href="/${encodeURIComponent(s)}/">${s} 전지역</a>`)
         .join("");
 
+      const partnerHtml = PARTNERS
+        .map((p) => `
+          <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
+            <b>${p.name}</b> — <a href="tel:${p.tel.replace(/-/g, "")}">${p.tel}</a>
+            <div style="font-size:13px;opacity:.82;margin-top:2px;">${p.focus} (${ctx.areaLabel} 안내)</div>
+          </li>
+        `)
+        .join("");
+
       mount.innerHTML = `
         <div class="hd">
           <h2><em>${ctx.areaLabel}</em> 특징과 이용 후기</h2>
           <p>${ctx.info.feature}</p>
         </div>
         <div class="cr" style="margin-bottom:16px;">${sidoChips}</div>
-        <div class="region-reviews">
+        <div class="region-reviews" style="margin-bottom:18px;">
           <h3>${ctx.areaLabel} 방문 후기</h3>
           ${reviewHtml}
+        </div>
+        <div class="partner-list">
+          <h3>안내 연결 업체 (${ctx.areaLabel})</h3>
+          <ul style="padding:0;margin:8px 0 0;">${partnerHtml}</ul>
         </div>
       `;
     }
