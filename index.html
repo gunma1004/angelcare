@@ -47,34 +47,6 @@
     }
   }
   </script>
-<section class="ne ff" id="partner-section">
-  <div class="qv">
-    <div class="hd">
-      <h2><em>안내 연결</em> 업체</h2>
-      <p>서울·경기·인천 전지역 방문 안내 및 야간 동일금액 상담</p>
-    </div>
-    <ul id="partner-list-ul" style="padding:0;margin:8px 0 0;">
-      <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
-        <b>퀸즈홈테라피</b> — <a href="tel:050712803296">0507-1280-3296</a>
-      </li>
-      <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
-        <b>한국미인테라피</b> — <a href="tel:050712803140">0507-1280-3140</a>
-      </li>
-      <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
-        <b>오늘밤테라피</b> — <a href="tel:050712803199">0507-1280-3199</a>
-      </li>
-      <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
-        <b>주주테라피</b> — <a href="tel:050712803197">0507-1280-3197</a>
-      </li>
-      <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
-        <b>기쁨테라피</b> — <a href="tel:050712803183">0507-1280-3183</a>
-      </li>
-      <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
-        <b>미인클럽테라피</b> — <a href="tel:050712803180">0507-1280-3180</a>
-      </li>
-    </ul>
-  </div>
-</section>
 
   <script id="ld-site-org" type="application/ld+json">
   {
@@ -97,9 +69,11 @@
         "name": "천사케어",
         "url": "https://angelcare.pages.dev",
         "logo": "https://angelcare.pages.dev/img/og.png",
+        "telephone": "0507-1280-3296",
         "areaServed": ["서울", "경기", "인천"],
         "contactPoint": {
           "@type": "ContactPoint",
+          "telephone": "0507-1280-3296",
           "contactType": "customer service",
           "areaServed": "KR",
           "availableLanguage": "Korean"
@@ -115,6 +89,7 @@
     "@type": "HealthAndBeautyBusiness",
     "name": "천사케어",
     "url": "https://angelcare.pages.dev",
+    "telephone": "0507-1280-3296",
     "priceRange": "120000-200000",
     "image": "https://angelcare.pages.dev/img/og.png",
     "address": {
@@ -123,7 +98,15 @@
       "addressRegion": "서울·경기·인천"
     },
     "areaServed": ["서울", "경기", "인천"],
-    "openingHours": "Mo-Su 00:00-24:00"
+    "openingHours": "Mo-Su 00:00-24:00",
+    "department": [
+      { "@type": "HealthAndBeautyBusiness", "name": "퀸즈홈테라피", "telephone": "0507-1280-3296" },
+      { "@type": "HealthAndBeautyBusiness", "name": "한국미인테라피", "telephone": "0507-1280-3140" },
+      { "@type": "HealthAndBeautyBusiness", "name": "오늘밤테라피", "telephone": "0507-1280-3199" },
+      { "@type": "HealthAndBeautyBusiness", "name": "주주테라피", "telephone": "0507-1280-3197" },
+      { "@type": "HealthAndBeautyBusiness", "name": "기쁨테라피", "telephone": "0507-1280-3183" },
+      { "@type": "HealthAndBeautyBusiness", "name": "미인클럽테라피", "telephone": "0507-1280-3180" }
+    ]
   }
   </script>
 
@@ -135,7 +118,8 @@
     "provider": {
       "@type": "HealthAndBeautyBusiness",
       "name": "천사케어",
-      "url": "https://angelcare.pages.dev"
+      "url": "https://angelcare.pages.dev",
+      "telephone": "0507-1280-3296"
     },
     "areaServed": [
       { "@type": "Place", "name": "서울" },
@@ -173,7 +157,7 @@
       {
         "@type": "Question",
         "name": "야간에도 요금이 달라지나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "야간에도 동일금액으로 안내합니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "야간도 동일금액입니다." }
       },
       {
         "@type": "Question",
@@ -285,6 +269,37 @@
         </div>
       </section>
 
+      <!-- 안내 연결 업체 목록 -->
+      <section class="ne ff" id="partner-section">
+        <div class="qv">
+          <div class="hd">
+            <h2><em>방문 연결</em> 업체 안내</h2>
+            <p>서울·경기·인천 전지역 안내 · 야간도 동일금액입니다</p>
+          </div>
+          <ul id="partner-list-ul" style="padding:0;margin:8px 0 0;">
+            <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
+              <b>퀸즈홈테라피</b> — <a href="tel:050712803296">0507-1280-3296</a>
+            </li>
+            <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
+              <b>한국미인테라피</b> — <a href="tel:050712803140">0507-1280-3140</a>
+            </li>
+            <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
+              <b>오늘밤테라피</b> — <a href="tel:050712803199">0507-1280-3199</a>
+            </li>
+            <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
+              <b>주주테라피</b> — <a href="tel:050712803197">0507-1280-3197</a>
+            </li>
+            <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
+              <b>기쁨테라피</b> — <a href="tel:050712803183">0507-1280-3183</a>
+            </li>
+            <li style="padding:10px 12px;border:1px solid rgba(23,72,59,.14);border-radius:8px;margin-bottom:8px;list-style:none;">
+              <b>미인클럽테라피</b> — <a href="tel:050712803180">0507-1280-3180</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 지역별 특징과 이용 후기 동적 영역 -->
       <section class="ne ff" id="region-detail-section">
         <div class="qv" id="region-detail-mount"></div>
       </section>
@@ -294,7 +309,7 @@
           <div class="hd">
             <h2><em>서울·경기·인천</em> 권역 바로 가기</h2>
             <span class="ej"><a href="/전체지역/">전체보기</a></span>
-            <p>권역을 누르시면 해당 지역의 특성과 이용 후기, 동적 JSON-LD가 함께 반영됩니다</p>
+            <p>지역을 누르시면 해당 권역 특성과 이용 후기, 동적 JSON-LD가 반영됩니다</p>
           </div>
           <div class="cr" id="area-grid"></div>
           <div class="xp"><a href="/전체지역/">지역 전체 보기</a></div>
@@ -306,10 +321,10 @@
           <div class="be">
             <span class="bg"></span>
             <h3>동네만 알려 주시면 됩니다</h3>
-            <p>서울·경기·인천 중 계신 동네나 역을 선택하시면 해당 지역 기준 안내와 구조화 데이터가 반영됩니다.<br>통증 없이 주변부터 문지르며 야간도 동일금액으로 안내합니다.</p>
+            <p>서울·경기·인천 어디서든 동네나 역만 선택하시면 그 둘레 기준으로 안내해 드립니다.<br>통증 없이 주변부터 문지르며 야간도 동일금액입니다.</p>
             <div class="ch">
               <a href="#find">동네 고르기</a>
-              <a class="tg" href="/예약순서/">방문 안내 보기</a>
+              <a class="tg" href="tel:050712803296">바로 전화</a>
             </div>
           </div>
         </div>
@@ -329,7 +344,7 @@
             <a href="/메뉴/스웨디시/"><img src="/img/pg4.webp" width="450" height="800" loading="lazy" decoding="async" alt="스웨디시 코스 안내 사진"><b>스웨디시</b><small>부드럽고 길게 이어지는 관리</small></a>
             <a href="/메뉴/딥티슈/"><img src="/img/pg5.webp" width="450" height="800" loading="lazy" decoding="async" alt="딥티슈 코스 안내 사진"><b>딥티슈</b><small>깊은 긴장을 천천히 낮추는 관리</small></a>
           </div>
-          <p class="vr" style="margin:12px 0 0">사진은 관리 공간과 준비 모습을 담은 AI안내 이미지입니다.<br>야간도 동일금액입니다.</p>
+          <p class="vr" style="margin:12px 0 0">사진은 관리 공간과 준비 모습을 담은 안내 이미지입니다.<br>야간도 동일금액입니다.</p>
         </div>
       </section>
 
